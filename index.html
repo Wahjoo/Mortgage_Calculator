@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mortgage Repayment Calculator</title>
+
+    <!-- Google Fonts: Plus Jakarta Sans for a modern, clean look -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CSS via CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Custom Tailwind Config -->
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['"Plus Jakarta Sans"', "sans-serif"],
+            },
+            colors: {
+              brand: {
+                lime: "#D8DB2F",
+                slate: {
+                  100: "#E4F4FD",
+                  300: "#9ABED5",
+                  500: "#688799",
+                  700: "#4E6E7E",
+                  900: "#133041",
+                },
+              },
+            },
+            animation: {
+              "fade-in": "fadeIn 0.5s ease-out",
+              "slide-up": "slideUp 0.5s ease-out",
+            },
+            keyframes: {
+              fadeIn: {
+                "0%": { opacity: "0" },
+                "100%": { opacity: "1" },
+              },
+              slideUp: {
+                "0%": { transform: "translateY(10px)", opacity: "0" },
+                "100%": { transform: "translateY(0)", opacity: "1" },
+              },
+            },
+          },
+        },
+      };
+    </script>
+
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body
+    class="bg-brand-slate-100 min-h-screen flex items-center justify-center p-4 sm:p-8 font-sans text-brand-slate-900 antialiased selection:bg-brand-lime selection:text-brand-slate-900"
+  >
+    <main
+      class="w-full max-w-4xl bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col md:flex-row animate-slide-up"
+    >
+      <!-- Form Section -->
+      <section class="w-full md:w-1/2 p-8 sm:p-10 flex flex-col">
+        <div
+          class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-8 gap-4"
+        >
+          <h1 class="text-2xl font-bold text-brand-slate-900">
+            Mortgage Calculator
+          </h1>
+          <button
+            type="button"
+            id="clearAllBtn"
+            class="text-brand-slate-500 underline hover:text-brand-slate-700 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-slate-300 rounded px-2 py-1"
+          >
+            Clear All
+          </button>
+        </div>
+
+        <form id="mortgageForm" class="flex flex-col gap-6" novalidate>
+          <!-- Mortgage Amount -->
+          <div class="form-group">
+            <label
+              for="amount"
+              class="block text-brand-slate-700 font-medium mb-2"
+              >Mortgage Amount</label
+            >
+            <div
+              class="relative flex items-center input-wrapper border border-brand-slate-300 rounded-lg overflow-hidden focus-within:border-brand-lime focus-within:ring-1 focus-within:ring-brand-lime transition-all"
+            >
+              <span
+                class="bg-brand-slate-100 px-4 py-3 text-brand-slate-700 font-bold border-r border-brand-slate-300 input-addon transition-colors"
+                >£</span
+              >
+              <input
+                type="text"
+                inputmode="numeric"
+                id="amount"
+                name="amount"
+                class="w-full px-4 py-3 outline-none text-brand-slate-900 font-bold focus:ring-0"
+                placeholder="0.00"
+                aria-describedby="amount-error"
+              />
+            </div>
+            <span
+              id="amount-error"
+              class="text-red-500 text-sm mt-1 hidden font-medium animate-fade-in"
+              >This field is required</span
+            >
+          </div>
+
+          <div class="flex flex-col sm:flex-row gap-6">
+            <!-- Mortgage Term -->
+            <div class="form-group w-full">
+              <label
+                for="term"
+                class="block text-brand-slate-700 font-medium mb-2"
+                >Mortgage Term</label
+              >
+              <div
+                class="relative flex items-center input-wrapper border border-brand-slate-300 rounded-lg overflow-hidden focus-within:border-brand-lime focus-within:ring-1 focus-within:ring-brand-lime transition-all"
+              >
+                <input
+                  type="number"
+                  id="term"
+                  name="term"
+                  class="w-full px-4 py-3 outline-none text-brand-slate-900 font-bold focus:ring-0"
+                  placeholder="0"
+                  aria-describedby="term-error"
+                />
+                <span
+                  class="bg-brand-slate-100 px-4 py-3 text-brand-slate-700 font-bold border-l border-brand-slate-300 input-addon transition-colors"
+                  >years</span
+                >
+              </div>
+              <span
+                id="term-error"
+                class="text-red-500 text-sm mt-1 hidden font-medium animate-fade-in"
+                >This field is required</span
+              >
+            </div>
+
+            <!-- Interest Rate -->
+            <div class="form-group w-full">
+              <label
+                for="rate"
+                class="block text-brand-slate-700 font-medium mb-2"
+                >Interest Rate</label
+              >
+              <div
+                class="relative flex items-center input-wrapper border border-brand-slate-300 rounded-lg overflow-hidden focus-within:border-brand-lime focus-within:ring-1 focus-within:ring-brand-lime transition-all"
+              >
+                <input
+                  type="number"
+                  id="rate"
+                  name="rate"
+                  step="0.01"
+                  class="w-full px-4 py-3 outline-none text-brand-slate-900 font-bold focus:ring-0"
+                  placeholder="0.00"
+                  aria-describedby="rate-error"
+                />
+                <span
+                  class="bg-brand-slate-100 px-4 py-3 text-brand-slate-700 font-bold border-l border-brand-slate-300 input-addon transition-colors"
+                  >%</span
+                >
+              </div>
+              <span
+                id="rate-error"
+                class="text-red-500 text-sm mt-1 hidden font-medium animate-fade-in"
+                >This field is required</span
+              >
+            </div>
+          </div>
+
+          <!-- Mortgage Type -->
+          <div class="form-group">
+            <fieldset>
+              <legend class="block text-brand-slate-700 font-medium mb-2">
+                Mortgage Type
+              </legend>
+              <div class="flex flex-col gap-3">
+                <label
+                  class="radio-label border border-brand-slate-300 rounded-lg p-4 flex items-center gap-4 cursor-pointer hover:border-brand-lime transition-all focus-within:border-brand-lime focus-within:bg-brand-lime/10"
+                >
+                  <input
+                    type="radio"
+                    name="type"
+                    value="repayment"
+                    class="appearance-none w-5 h-5 rounded-full border border-brand-slate-500 checked:bg-brand-lime checked:border-brand-lime focus:outline-none focus:ring-2 focus:ring-brand-lime focus:ring-offset-2 cursor-pointer transition-all flex-shrink-0"
+                  />
+                  <span class="font-bold text-brand-slate-900">Repayment</span>
+                </label>
+                <label
+                  class="radio-label border border-brand-slate-300 rounded-lg p-4 flex items-center gap-4 cursor-pointer hover:border-brand-lime transition-all focus-within:border-brand-lime focus-within:bg-brand-lime/10"
+                >
+                  <input
+                    type="radio"
+                    name="type"
+                    value="interest-only"
+                    class="appearance-none w-5 h-5 rounded-full border border-brand-slate-500 checked:bg-brand-lime checked:border-brand-lime focus:outline-none focus:ring-2 focus:ring-brand-lime focus:ring-offset-2 cursor-pointer transition-all flex-shrink-0"
+                  />
+                  <span class="font-bold text-brand-slate-900"
+                    >Interest Only</span
+                  >
+                </label>
+              </div>
+              <span
+                id="type-error"
+                class="text-red-500 text-sm mt-1 hidden font-medium animate-fade-in"
+                >This field is required</span
+              >
+            </fieldset>
+          </div>
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="mt-4 bg-brand-lime text-brand-slate-900 font-bold py-4 px-8 rounded-full flex items-center justify-center gap-3 hover:bg-opacity-80 transition-all focus:outline-none focus:ring-4 focus:ring-brand-lime/50 w-full sm:w-auto self-start"
+          >
+            <img
+              src="./icon-calculator.svg"
+              alt="Calculator Icon"
+              class="w-6 h-6"
+            />
+            Calculate Repayments
+          </button>
+        </form>
+      </section>
+
+      <!-- Results Section -->
+      <section
+        class="w-full md:w-1/2 bg-brand-slate-900 text-white p-8 sm:p-10 flex flex-col justify-center rounded-bl-[4rem] md:rounded-bl-[5rem] md:rounded-l-[0] relative overflow-hidden"
+      >
+        <!-- Decorative background blur -->
+        <div
+          class="absolute top-[-50px] right-[-50px] w-64 h-64 bg-brand-lime/20 rounded-full blur-[80px] pointer-events-none"
+        ></div>
+
+        <!-- Empty State -->
+        <div
+          id="emptyState"
+          class="flex flex-col items-center justify-center text-center h-full animate-fade-in"
+        >
+          <img
+            src="./illustration-empty.svg"
+            alt="Illustration Empty"
+            class="mb-4 w-48 mx-auto"
+          />
+          <h2 class="text-2xl font-bold mb-4">Results shown here</h2>
+          <p class="text-brand-slate-300 text-sm leading-relaxed">
+            Complete the form and click "calculate repayments" to see what your
+            monthly repayments would be.
+          </p>
+        </div>
+
+        <!-- Results State -->
+        <div id="resultsState" class="hidden flex-col h-full animate-fade-in">
+          <h2 class="text-2xl font-bold mb-4">Your results</h2>
+          <p class="text-brand-slate-300 text-sm leading-relaxed mb-8">
+            Your results are shown below based on the information you provided.
+            To adjust the results, edit the form and click "calculate
+            repayments" again.
+          </p>
+
+          <div
+            class="bg-[#0e2431] p-6 sm:p-8 rounded-xl border-t-4 border-brand-lime relative overflow-hidden shadow-xl"
+          >
+            <div class="mb-6">
+              <h3 class="text-brand-slate-300 text-sm font-medium mb-2">
+                Your monthly repayments
+              </h3>
+              <p
+                id="monthlyRepayment"
+                class="text-5xl font-bold text-brand-lime tracking-tight"
+              >
+                £0.00
+              </p>
+            </div>
+
+            <div class="h-px bg-brand-slate-700/50 w-full my-6"></div>
+
+            <div>
+              <h3 class="text-brand-slate-300 text-sm font-medium mb-2">
+                Total you'll repay over the term
+              </h3>
+              <p id="totalRepayment" class="text-2xl font-bold text-white">
+                £0.00
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="./script.js"></script>
+  </body>
+</html>
